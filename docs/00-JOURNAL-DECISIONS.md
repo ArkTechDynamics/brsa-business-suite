@@ -269,6 +269,14 @@ Les colonnes de référence documentaire (`document_id`, `receipt_document_id`, 
 - `.gitignore` : exclusion de `vendor/`, `node_modules/`, `.env`, logs/sessions/caches, `public/modules`, `public/documents`, `brand/render`.
 - Sécurité : la clé API SMS codée en dur (`app/SMSProviders/SmsToday.php`) a été déplacée vers le `.env` local (`SMSTODAY_*`, non versionné) avant publication ; des placeholders vides ont été ajoutés à `.env.example`.
 
+## D23 — Séparation des identités : GitHub ArkTech Dynamics / local BRSA — 11/12/2026
+
+- Le dépôt distant est renommé **`arktech-dynamics-business-suite`** (privé, compte ArkTechDynamics) et son `main` porte l'identité **ArkTech Dynamics** (README éditeur).
+- L'installation locale conserve l'identité **BRSA** (données, branding, README local) sur la branche locale `main`.
+- La personnalisation distante vit sur la branche locale **`arktech-identity`** (commit `27d57a2`), poussée vers `origin/main`.
+- Workflow : ne jamais faire `git pull` sur `main` local (cela écraserait l'identité BRSA). Pour publier du code : `git checkout arktech-identity`, `git merge main` (résoudre le README au besoin), `git push origin arktech-identity:main`, puis revenir sur `main`.
+
+
 
 
 
