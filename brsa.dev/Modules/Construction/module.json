@@ -1,0 +1,13 @@
+{
+    "name": "Construction",
+    "alias": "construction",
+    "description": "Gestion des chantiers BTP : lots, BPU, métrés, situations de travaux, coûts, réserves et réceptions BRSA",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Construction\\Providers\\ConstructionServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Dms",
+    "alias": "dms",
+    "description": "GED transverse BRSA : dossiers, documents, versions, partages, liens polymorphes et archivage",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Dms\\Providers\\DmsServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

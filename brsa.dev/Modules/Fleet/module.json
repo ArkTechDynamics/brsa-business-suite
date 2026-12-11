@@ -1,0 +1,13 @@
+{
+    "name": "Fleet",
+    "alias": "fleet",
+    "description": "BRSA fleet management: vehicles, drivers, assignments, fuel, maintenance, incidents and document alerts",
+    "keywords": ["fleet", "vehicles", "drivers", "maintenance", "fuel"],
+    "priority": 0,
+    "providers": [
+        "Modules\\Fleet\\Providers\\FleetServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

@@ -1,0 +1,21 @@
+{
+    "name": "brsa/website",
+    "description": "BRSAFRICA public showcase website module",
+    "authors": [
+        {
+            "name": "BRSAFRICA",
+            "email": "contact@brsa.sn"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Website\\": ""
+        }
+    }
+}

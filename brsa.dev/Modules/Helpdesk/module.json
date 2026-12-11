@@ -1,0 +1,13 @@
+{
+    "name": "Helpdesk",
+    "alias": "helpdesk",
+    "description": "Support helpdesk BRSA : tickets, SLA, base de connaissances",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Helpdesk\\Providers\\HelpdeskServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

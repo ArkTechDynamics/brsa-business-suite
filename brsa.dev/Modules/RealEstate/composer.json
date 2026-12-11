@@ -1,0 +1,21 @@
+{
+    "name": "brsa/realestate",
+    "description": "BRSA real estate management module",
+    "authors": [
+        {
+            "name": "BRSAFRICA",
+            "email": "contact@brsa.sn"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\RealEstate\\": ""
+        }
+    }
+}

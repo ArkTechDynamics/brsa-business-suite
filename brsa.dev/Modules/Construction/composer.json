@@ -1,0 +1,21 @@
+{
+    "name": "brsa/construction",
+    "description": "BRSA construction / BTP works module",
+    "authors": [
+        {
+            "name": "BRSAFRICA",
+            "email": "contact@brsa.sn"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Construction\\": ""
+        }
+    }
+}

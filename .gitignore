@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------------------
+# Dépendances (réinstallées par composer / npm)
+# ---------------------------------------------------------------------------
+brsa.dev/vendor/
+brsa.dev/node_modules/
+
+# ---------------------------------------------------------------------------
+# Secrets et environnement local
+# ---------------------------------------------------------------------------
+brsa.dev/.env
+brsa.dev/.env.local
+brsa.dev/.env.*.local
+brsa.dev/.env.backup
+brsa.dev/auth.json
+
+# ---------------------------------------------------------------------------
+# Runtime Laravel (logs, cache, sessions, vues compilées)
+# ---------------------------------------------------------------------------
+brsa.dev/storage/logs/*
+!brsa.dev/storage/logs/.gitignore
+brsa.dev/storage/framework/cache/data/*
+brsa.dev/storage/framework/sessions/*
+brsa.dev/storage/framework/views/*
+brsa.dev/storage/framework/testing/*
+brsa.dev/bootstrap/cache/*.php
+brsa.dev/public/storage
+
+# ---------------------------------------------------------------------------
+# Artefacts générés / données clients
+# ---------------------------------------------------------------------------
+brsa.dev/public/modules/
+brsa.dev/public/documents/
+brsa.dev/public/images/documents/
+brsa.dev/.phpunit.cache/
+brsa.dev/tests/.phpunit.cache/
+brsa.dev/docs/.phpunit.cache/
+
+# Rendu temporaire des déclinaisons du logo (les sources restent dans brand/)
+brand/render/
+
+# ---------------------------------------------------------------------------
+# Divers
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini

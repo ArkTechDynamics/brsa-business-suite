@@ -1,0 +1,21 @@
+{
+    "name": "brsa/portal",
+    "description": "BRSA customer portal with Wave and Orange Money payments",
+    "authors": [
+        {
+            "name": "BRSAFRICA",
+            "email": "contact@brsa.sn"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Portal\\": ""
+        }
+    }
+}

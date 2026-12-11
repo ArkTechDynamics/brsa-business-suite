@@ -1,0 +1,21 @@
+{
+    "name": "brsa/transit",
+    "description": "BRSA transit customs dossier module",
+    "authors": [
+        {
+            "name": "BRSAFRICA",
+            "email": "contact@brsa.sn"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Transit\\": ""
+        }
+    }
+}

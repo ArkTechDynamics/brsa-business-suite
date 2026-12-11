@@ -1,0 +1,1 @@
+{{ number_format((float) $amount, (int) config('portal.decimals', 0), ',', ' ') }} {{ config('portal.currency', 'XOF') }}

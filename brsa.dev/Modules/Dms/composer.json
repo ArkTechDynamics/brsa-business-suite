@@ -1,0 +1,21 @@
+{
+    "name": "brsa/dms",
+    "description": "BRSA document management system (GED) module",
+    "authors": [
+        {
+            "name": "BRSAFRICA",
+            "email": "contact@brsa.sn"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Dms\\": ""
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Transit",
+    "alias": "transit",
+    "description": "Gestion des dossiers de transit douanier BRSA",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Transit\\Providers\\TransitServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

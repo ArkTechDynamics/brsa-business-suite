@@ -1,0 +1,13 @@
+{
+    "name": "Crm",
+    "alias": "crm",
+    "description": "CRM pipeline BRSA : prospects, opportunités, activités et conversion",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Crm\\Providers\\CrmServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

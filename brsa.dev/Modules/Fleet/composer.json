@@ -1,0 +1,21 @@
+{
+    "name": "brsa/fleet",
+    "description": "BRSA fleet management module",
+    "authors": [
+        {
+            "name": "BRSAFRICA",
+            "email": "contact@brsa.sn"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Fleet\\": ""
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "name": "RealEstate",
+    "alias": "realestate",
+    "description": "Gestion immobilière BRSA : patrimoine, mandats, baux, loyers et propriétaires",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\RealEstate\\Providers\\RealEstateServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
