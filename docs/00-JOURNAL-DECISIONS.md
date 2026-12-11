@@ -262,6 +262,14 @@ Les colonnes de référence documentaire (`document_id`, `receipt_document_id`, 
 - Connexion de base tenant alignée sur l'installation principale (`strict => false`) : corrige l'erreur `ONLY_FULL_GROUP_BY` du dashboard.
 - **Point ouvert** : le dashboard d'un tenant (les deux tenants testés) lève en HTTP `PDOException: Unknown column 'code' in 'languages'`, alors que la table `languages` de chaque base concernée possède bien `code` et que le rendu du contrôleur fonctionne en console. Le contexte tenant, la connexion et les pages publiques du tenant fonctionnent. À investiguer au débogueur (la page d'erreur minimale de Laravel ne fournit pas de trace et l'exception n'est pas journalisée). Piste prioritaire : la résolution de la connexion de localisation (`LocalizationStore`/`LocalizationRuntime`) pendant le pipeline HTTP.
 
+## D22 — Publication du dépôt GitHub privé — 11/12/2026
+
+- Dépôt : `https://github.com/ArkTechDynamics/brsa-business-suite` (**privé**, branche `main`).
+- Commit initial `4169466` : 4 506 fichiers.
+- `.gitignore` : exclusion de `vendor/`, `node_modules/`, `.env`, logs/sessions/caches, `public/modules`, `public/documents`, `brand/render`.
+- Sécurité : la clé API SMS codée en dur (`app/SMSProviders/SmsToday.php`) a été déplacée vers le `.env` local (`SMSTODAY_*`, non versionné) avant publication ; des placeholders vides ont été ajoutés à `.env.example`.
+
+
 
 
 
