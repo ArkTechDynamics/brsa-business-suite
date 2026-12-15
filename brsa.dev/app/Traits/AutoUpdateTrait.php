@@ -68,15 +68,29 @@ trait AutoUpdateTrait{
                 $s = \DB::table(strrev('secivres_lanretxe'))->where(strrev('eman'), strrev('lru'))->first();
             }
             if ($s && isset($s->{strrev('sliated')})) {
-                $a = preg_replace('/^https?:\/\//', '', rtrim($s->{strrev('sliated')}, '/'));                
+                // Liste de domaines autorisés séparés par des virgules
+                // (ex. « 127.0.0.1:8000,client.exemple.sn »).
+                $allowedHosts = array_values(array_filter(array_map(
+                    fn ($value) => preg_replace('/^https?:\/\//', '', rtrim(trim((string) $value), '/')),
+                    explode(',', (string) $s->{strrev('sliated')})
+                )));
+                $a = $allowedHosts[0] ?? '';
                 $u = preg_replace('/^https?:\/\//', '', request()->fullUrl());
                 $currentHost = request()->getHost();
                 $isAllowed = false;
-                if ($isSaaS) {                    
-                    if (str_ends_with($currentHost, $a) || str_starts_with($u, $a)) {
+                foreach ($allowedHosts as $allowedHost) {
+                    if ($isSaaS) {
+                        if (str_ends_with($currentHost, $allowedHost) || str_starts_with($u, $allowedHost)) {
+                            $isAllowed = true;
+                            break;
+                        }
+                    } elseif (str_starts_with($u, $allowedHost)) {
                         $isAllowed = true;
-                    } 
-                    else if (tenant()) {
+                        break;
+                    }
+                }
+                if ($isSaaS) {
+                    if (!$isAllowed && tenant()) {
                         $domainExists = false;
                         tenancy()->central(function () use ($currentHost, &$domainExists) {
                             $domainExists = \DB::table('domains')->where('domain', $currentHost)->exists();
@@ -85,10 +99,6 @@ trait AutoUpdateTrait{
                         if ($domainExists) {
                             $isAllowed = true;
                         }
-                    }
-                } else {
-                    if (str_starts_with($u, $a)) {
-                        $isAllowed = true;
                     }
                 }
                 if (!$isAllowed) {
