@@ -203,6 +203,15 @@
         .dp-role:hover { background: #f3f1ff; }
         body.dark-mode .dp-role { background: transparent; border-color: #a99cff; color: #d9d3ff; }
         body.dark-mode .dp-role:hover { background: #1e293b; }
+
+        /* Connexion rapide de démonstration (charte BRSA) */
+        .demo-accounts { border-top: 1px solid #E3E8EE; padding-top: 14px; }
+        .demo-title { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: #5B6774; text-align: center; margin-bottom: 10px; }
+        .demo-role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .demo-role-btn { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 38px; padding: 6px 10px; border-radius: 8px; border: 1px solid #C7D0DA; background: #fff; color: #0F2C4C; font-weight: 600; font-size: 12.5px; cursor: pointer; text-align: left; }
+        .demo-role-btn:hover { border-color: #1D4370; background: #F4F6F8; }
+        .demo-role-btn .role { color: #5B6774; font-weight: 500; font-size: 11px; white-space: nowrap; }
+        @media (max-width: 420px) { .demo-role-grid { grid-template-columns: 1fr; } }
         .demo-login-hint { font-size: 12px; text-align: center; margin: 8px 0 0; color: #5c5c6e; }
         body.dark-mode .demo-login-hint { color: #cbd5e1; }
         @media (max-width: 1199.98px) { .dp--panel .dp-desc { display: none; } }
@@ -286,6 +295,24 @@
                     </div>
 
                     <button type="submit" class="btn btn-primary btn-block shadow-sm mb-2">{{__('db.LogIn')}}</button>
+
+                    @if(!empty($demoAccounts))
+                        <div class="demo-accounts mt-4">
+                            <p class="demo-title">{{ __('Connexion rapide (démo)') }}</p>
+                            <div class="demo-role-grid">
+                                @foreach($demoAccounts as $demoAccount)
+                                    <button type="button" class="demo-role-btn"
+                                        data-demo-name="{{ $demoAccount['name'] }}"
+                                        data-demo-password="{{ $demoAccount['password'] }}">
+                                        <span>{{ $demoAccount['label'] ?? $demoAccount['name'] }}</span>
+                                        @if(!empty($demoAccount['role']))
+                                            <span class="role">{{ $demoAccount['role'] }}</span>
+                                        @endif
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
 
                     @if($showDemoPicker)
                         <div class="dp-roles" data-demo-roles>
@@ -524,6 +551,23 @@
             if (event.key === 'Escape') {
                 closeAllDropdowns();
             }
+        });
+    });
+</script>
+
+<script>
+    // Connexion rapide de démonstration : remplit le formulaire puis se connecte.
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.demo-role-btn').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const form = document.getElementById('login-form');
+                if (!form) return;
+                const name = form.querySelector("input[name='name']");
+                const password = form.querySelector("input[name='password']");
+                if (name) name.value = button.getAttribute('data-demo-name');
+                if (password) password.value = button.getAttribute('data-demo-password');
+                form.submit();
+            });
         });
     });
 </script>

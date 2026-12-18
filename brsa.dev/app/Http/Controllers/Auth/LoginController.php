@@ -53,7 +53,17 @@ class LoginController extends Controller
         });
 
         $numberOfUserAccount = \App\Models\User::where('is_active', true)->count();
-        return view('backend.auth.login', compact('theme', 'general_setting', 'numberOfUserAccount'));
+
+        // Connexion rapide par rôle : uniquement en démonstration locale.
+        $demoAccounts = [];
+        if (config('demo_login.enabled') && app()->environment(['local', 'testing'])) {
+            $demoAccounts = array_values(array_filter(
+                (array) config('demo_login.accounts', []),
+                fn ($account) => is_array($account) && ! empty($account['name']) && ! empty($account['password'])
+            ));
+        }
+
+        return view('backend.auth.login', compact('theme', 'general_setting', 'numberOfUserAccount', 'demoAccounts'));
     }
 
     public function login(Request $request)
