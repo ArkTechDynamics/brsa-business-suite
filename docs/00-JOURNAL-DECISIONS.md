@@ -278,6 +278,23 @@ Les colonnes de référence documentaire (`document_id`, `receipt_document_id`, 
 - La personnalisation distante vit sur la branche locale **`arktech-identity`** (commit `27d57a2`), poussée vers `origin/main`.
 - Workflow : ne jamais faire `git pull` sur `main` local (cela écraserait l'identité BRSA). Pour publier du code : `git checkout arktech-identity`, `git merge main` (résoudre le README au besoin), `git push origin arktech-identity:main`, puis revenir sur `main`.
 
+## D24 — Priorités d'affichage BTP/Transit et pause ATD BM — 18/12/2026
+
+- **Mise en exergue** : le BTP et le transit douanier sont les services prioritaires. `SiteContent::priorityPoles()` les place en tête (numérotation recalculée) et le hero de la vitrine les cite en premier. Appliqué aux pages d'accueil et aux pôles.
+- **Démo BRSA relancée** : nouveau tunnel `being-brown-moves-entrepreneurs.trycloudflare.com` (ajouté à `external_services.url`).
+- **ATD BM (ArkTech Dynamics) mis en pause** : tunnel arrêté, tenant `arktech`, sa base et son branding conservés. Reprise prévue plus tard (le frontend tenant reste à finaliser).
+- **Choix de design tranché** : référence **Framer** retenue (voir D25).
+
+## D25 — Page d'accueil style Framer, BTP & Transit en tête — 18/12/2026
+
+- **Nouvelle page d'accueil** (`Modules/Website/Resources/views/pages/home.blade.php`) dans l'esprit Framer : hero centré à très grande typographie avec dégradé animé, halos colorés en parallaxe, grille fine en arrière-plan, boutons pilule, bandeau défilant des secteurs.
+- **Maquette produit interactive** : onglets « BTP & construction » / « Transit douanier » (rotation automatique 6 s, pause au survol/focus, navigation clavier), inclinaison 3D légère au pointeur, barres de progression animées, cartes flottantes.
+- **BTP puis Transit en exergue** : deux grandes cartes métiers priorités (`priorityPoles()`), les 5 autres pôles en cartes compactes, offres SaaS Construction/Transit/Business mises en avant avec CTA d'essai.
+- **Sections** : chiffres animés, grille bento des fonctionnalités, méthode en 3 étapes, offres SaaS sombres, témoignages (Transit, BTP, Commerce), teaser blog, CTA.
+- **Technique** : CSS/JS locaux dédiés (`public/brsa-site/css/home.css`, `js/home.js`), aucun CDN ; responsive mobile-first (1080/820/640 px) ; `prefers-reduced-motion` désactive parallaxe, rotation automatique et animations décoratives.
+- **Vérification** : `/`, `/site/poles`, CSS et JS en HTTP 200 en local et via le tunnel `syndicate-ebooks-premium-workforce.trycloudflare.com` ; ordre BTP avant Transit confirmé dans le HTML servi.
+
+
 
 
 

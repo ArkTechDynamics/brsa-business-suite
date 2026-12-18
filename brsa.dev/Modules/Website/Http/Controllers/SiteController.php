@@ -13,7 +13,7 @@ class SiteController extends Controller
     public function home()
     {
         return view('website::pages.home', [
-            'poles' => SiteContent::poles(),
+            'poles' => SiteContent::priorityPoles(),
             'offers' => SiteContent::saasOffers(),
             'features' => SiteContent::features(),
             'stats' => SiteContent::stats(),
@@ -35,7 +35,7 @@ class SiteController extends Controller
     public function poles()
     {
         return view('website::pages.poles', [
-            'poles' => SiteContent::poles(),
+            'poles' => SiteContent::priorityPoles(),
         ]);
     }
 
@@ -50,7 +50,7 @@ class SiteController extends Controller
     {
         return view('website::pages.features', [
             'features' => SiteContent::features(),
-            'poles' => SiteContent::poles(),
+            'poles' => SiteContent::priorityPoles(),
         ]);
     }
 

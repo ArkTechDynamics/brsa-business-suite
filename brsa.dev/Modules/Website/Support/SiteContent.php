@@ -14,6 +14,25 @@ class SiteContent
     /**
      * Les 7 pôles d'expertise BRSAFRICA.
      */
+    /**
+     * Pôles en tête : BTP et Transit sont le cœur d'activité BRSA.
+     * Les autres pôles suivent dans l'ordre du catalogue.
+     */
+    public static function priorityPoles(): array
+    {
+        $poles = self::poles();
+        $rank = ['btp-construction' => 0, 'transit-douanier' => 1];
+
+        usort($poles, fn ($a, $b) => ($rank[$a['slug']] ?? 99) <=> ($rank[$b['slug']] ?? 99));
+
+        foreach ($poles as $index => &$pole) {
+            $pole['number'] = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
+        }
+        unset($pole);
+
+        return $poles;
+    }
+
     public static function poles(): array
     {
         return [
